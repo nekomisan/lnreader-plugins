@@ -42,7 +42,12 @@ class WoopRead implements Plugin.PluginBase {
   private async getPage(path: string) {
     const response = await fetchApi(this.resolveUrl(path));
     if (!response.ok)
-      throw new Error(`WoopRead returned HTTP ${response.status}`);
+      throw Object.assign(
+        new Error(`WoopRead returned HTTP ${response.status}`),
+        {
+          response,
+        },
+      );
     return load(await response.text());
   }
 
